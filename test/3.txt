@@ -1,0 +1,15 @@
+struct number {                          // saraksta elementa struktūra
+ int value;                              // elementa vērtība
+ number * next;                          // rādītājs uz nākamo elementu
+};
+
+int largest(number * start) {            // funkcija saņem rādītāju uz pirmo elementu
+ if (start == NULL) return 0;            // tukšs saraksts: atgriež 0
+ number * p = start;                     // p ir rādītājs, ar kuru ejam cauri sarakstam
+ int max = start->value;                 // pagaidām lielākā vērtība ir pirmā
+ while (p != NULL) {                     // ejam, kamēr neesam aiz pēdējā elementa
+  if (p->value > max) max = p->value;    // ja šis elements ir lielāks, iegaumējam to
+  p = p->next;                           // pārejam uz nākamo elementu
+ }                                       // cikla beigas
+ return max;                             // atgriežam lielāko vērtību
+}                                        // funkcijas beigas
